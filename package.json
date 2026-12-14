@@ -1,0 +1,13 @@
+{
+  "name": "lantern-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lantern Arena browser game and local account server",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node game-manager.js start",
+    "stop": "node game-manager.js stop"
+  }
+}

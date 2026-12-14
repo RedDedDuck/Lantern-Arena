@@ -14,6 +14,10 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000) to play. When you're done, r
 
 You can still double-click `start-game.cmd` and `stop-game.cmd` if preferred. Do not open `index.html` directly; account sign-in and saves use the local server.
 
+## Deploy to Render
+
+Create a Render Blueprint from this repository and apply `render.yaml`. It runs the Node server directly, binds it to Render's network interface, and uses `/api/health` for health checks. The Blueprint provisions a free web service. The service uses npm because the project has no Yarn lockfile or external package dependencies. Render's free filesystem is ephemeral, so SQLite account data can be lost when the service restarts or redeploys; local account data is not automatically transferred to Render.
+
 ## Player accounts and saved progress
 
 Create a username (3–24 letters, numbers, or underscores) and a unique password of at least 8 characters, or choose **Play as Guest** to start without an account. Guest progress exists only for the current page session and is not saved; creating an account during that session saves the guest profile to the new account. Account passwords are stored as salted scrypt hashes. Signed-in game progress is stored in `data/pocket-arena.sqlite` and survives browser and server restarts. On account creation, an existing browser save is imported if available.

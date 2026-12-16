@@ -2900,7 +2900,7 @@
 
         function getOrbExperience() {
           return Math.min(Number.MAX_SAFE_INTEGER, Math.max(1,
-            Math.ceil(player.xpPerOrb * xpNeeded / 5) + Math.floor(floor / 3)));
+            Math.ceil(player.xpPerOrb) + Math.floor(floor / 3)));
         }
 
         function levelUpIfReady() {

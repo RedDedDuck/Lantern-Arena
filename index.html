@@ -1021,6 +1021,7 @@
           { id: "stillpoint", icon: "🧊", title: "Winter's Silence", description: "Freeze enemies for 3 seconds; those still frozen at the end perish.", unique: true, domain: true, rarityId: "impossible", apply: () => {} },
           { id: "riftstorm", icon: "🗡️", title: "Scarlet Divide", description: "Each slash cuts all visible enemies for 35% of max HP, scaled by your damage.", unique: true, domain: true, rarityId: "impossible", apply: () => {} }
         ];
+        const maxPerkPicks = 5;
         const upgradeRarityById = new Map([
           ["autofire", "common"], ["rapid", "common"], ["damage", "common"], ["speed", "common"],
           ["dash", "common"], ["heart", "common"], ["fan", "common"], ["magnet", "common"],
@@ -2998,6 +2999,7 @@
           while (offeredUpgrades.length < 3) {
             const candidates = [...upgradeChoices, ...domainChoices].filter(upgrade =>
               !upgrade.domainAffinity
+              && !hasReachedPerkPickLimit(upgrade.id)
               && (!upgrade.unique || !runCardCounts[upgrade.id])
               && !(upgrade.domain && (ownedDomains.length > 0 || domainBindingAcquired || runCardCounts[upgrade.id]))
               && !(upgrade.domainBinding && (ownedDomains.length > 0 || domainBindingAcquired || runCardCounts[upgrade.id]))
@@ -3048,8 +3050,14 @@
           setMessage("Level up! Pick the upgrade you want.");
         }
 
+        function hasReachedPerkPickLimit(cardId) {
+          return upgradeChoices.some(perk => perk.id === cardId)
+            && (runCardCounts[cardId] || 0) >= maxPerkPicks;
+        }
+
         function chooseUpgrade(upgrade) {
-          if ((upgrade.unique && runCardCounts[upgrade.id])
+          if (hasReachedPerkPickLimit(upgrade.id)
+            || (upgrade.unique && runCardCounts[upgrade.id])
             || (upgrade.domain && (ownedDomains.length > 0 || domainBindingAcquired))
             || (upgrade.domainBinding && ownedDomains.length > 0)
             || (upgrade.domainAffinity && upgrade.domainAffinity !== ownedDomains[0]

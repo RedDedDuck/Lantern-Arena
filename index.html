@@ -1069,7 +1069,7 @@
         let kills = 0;
         let level = 1;
         let xp = 0;
-        let xpNeeded = 5;
+        let xpNeeded = 10;
         let elapsed = 0;
         let floor = 1;
         let floorElapsed = 0;
@@ -2758,8 +2758,8 @@
           playSound("boss");
         }
 
-        function dropOrb(x, y, radius) {
-          orbs.push({ x, y, radius, phase: Math.random() * 6, life: settings.simpleMode ? 20 : 60 });
+        function dropOrb(x, y, radius, experienceMultiplier = 1) {
+          orbs.push({ x, y, radius, experienceMultiplier, phase: Math.random() * 6, life: settings.simpleMode ? 20 : 60 });
           const orbLimit = settings.simpleMode ? 25 : 300;
           if (orbs.length > orbLimit) orbs.splice(0, orbs.length - orbLimit);
         }
@@ -2849,15 +2849,16 @@
                 secretCharacterUnlockPending = true;
               }
             }
+            const experienceMultiplier = getEnemyExperienceMultiplier(enemy);
             for (let orb = 0; orb < (enemy.isGhost ? 0 : 5); orb++) {
-              dropOrb(enemy.x + (Math.random() - .5) * 55, enemy.y + (Math.random() - .5) * 55, 7);
+              dropOrb(enemy.x + (Math.random() - .5) * 55, enemy.y + (Math.random() - .5) * 55, 7, experienceMultiplier);
             }
             burst(enemy.x, enemy.y, enemyColors.boss, 42);
             setMessage(unlockedSecretCharacter
               ? "The Dungeon Master is defeated! Secret character unlocked."
               : `${enemy.bossName || "Boss"} defeated! Floor ${floor} reward claimed.`, 3);
             playSound("victory");
-            if (enemy.isGhost) dropOrb(enemy.x, enemy.y, 7);
+            if (enemy.isGhost) dropOrb(enemy.x, enemy.y, 7, experienceMultiplier);
           }
           if (enemy.kind === "splitter" && !enemy.summonedByBoss) {
             for (let i = 0; i < 2; i++) {
@@ -2887,19 +2888,27 @@
           score += points;
           floatingText.push({ x: enemy.x, y: enemy.y - 12, text: combo > 1 ? `+${points}  x${combo}` : `+${points}`, color: combo > 1 ? "#83f2cf" : "#ffd389", life: .8 });
           burst(enemy.x, enemy.y, enemyColors[enemy.kind] || enemyColors.chaser, 13);
-          if (enemy.kind !== "boss" || enemy.isGhost) dropOrb(enemy.x, enemy.y, 6);
+          if (enemy.kind !== "boss" || enemy.isGhost) {
+            dropOrb(enemy.x, enemy.y, 6, getEnemyExperienceMultiplier(enemy));
+          }
         }
 
         function collectOrb(orb) {
           orbs = orbs.filter(item => item !== orb);
-          const orbExperience = getOrbExperience();
+          const orbExperience = getOrbExperience(orb);
           xp = Math.min(Number.MAX_SAFE_INTEGER, xp + orbExperience);
           floatingText.push({ x: player.x, y: player.y - 25, text: `+${orbExperience} POWER`, color: "#ffd166", life: .7 });
           levelUpIfReady();
         }
 
-        function getOrbExperience() {
-          return Math.min(Number.MAX_SAFE_INTEGER, Math.max(1, Math.ceil(player.xpPerOrb * xpNeeded / 5)));
+        function getEnemyExperienceMultiplier(enemy) {
+          const enemyMultiplier = enemy.points >= 75 ? 2 : 1;
+          return enemyMultiplier + difficultyTier() * .25;
+        }
+
+        function getOrbExperience(orb) {
+          return Math.min(Number.MAX_SAFE_INTEGER, Math.max(1,
+            Math.ceil(player.xpPerOrb * xpNeeded * orb.experienceMultiplier / 15)));
         }
 
         function levelUpIfReady() {
@@ -3661,7 +3670,7 @@
           kills = 0;
           level = 1;
           xp = 0;
-          xpNeeded = 5;
+          xpNeeded = 10;
           elapsed = 0;
           floor = 1;
           floorElapsed = 0;

@@ -78,7 +78,7 @@ function sanitizeRun(value) {
     date: typeof value.date === "string" && !Number.isNaN(Date.parse(value.date))
       ? new Date(value.date).toISOString()
       : new Date(0).toISOString(),
-    score: Math.min(safeCounter(value.score), 1_000_000_000),
+    score: safeCounter(value.score),
     floor: Math.min(safeCounter(value.floor), 1_000_000),
     wave: Math.min(safeCounter(value.wave), 1_000_000),
     level: Math.min(safeCounter(value.level), 1_000_000),
@@ -118,7 +118,7 @@ function sanitizeProfile(value) {
     bestWave: Math.min(safeCounter(value.bestWave), 1_000_000),
     bestLevel: Math.min(safeCounter(value.bestLevel), 1_000_000),
     bestFloor: Math.min(safeCounter(value.bestFloor), 1_000_000),
-    bestScore: Math.min(safeCounter(value.bestScore), 1_000_000_000),
+    bestScore: safeCounter(value.bestScore),
     totalRuns: Math.min(safeCounter(value.totalRuns), 1_000_000),
     totalKills: Math.min(safeCounter(value.totalKills), 1_000_000_000),
     totalPlayTime: Math.min(safeCounter(value.totalPlayTime), 31_536_000_000),
@@ -299,7 +299,7 @@ async function handleApi(request, response, url) {
     const legacy = body.legacyProfile;
     const profile = sanitizeProfile(legacy?.profile);
     if (legacy && Number.isSafeInteger(legacy.bestScore) && legacy.bestScore >= 0) {
-      profile.bestScore = Math.min(legacy.bestScore, 1_000_000_000);
+      profile.bestScore = legacy.bestScore;
     }
     try {
       database.prepare(`

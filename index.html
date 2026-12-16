@@ -159,6 +159,7 @@
       .upgrade-option.rarity-tier-mythic, .current-card.rarity-tier-mythic { border-color: rgba(255,91,105,.7); background: linear-gradient(135deg, rgba(205,55,72,.35), #302342 75%); }
       .upgrade-option.rarity-tier-impossible, .current-card.rarity-tier-impossible { border-color: #67676f; background: linear-gradient(145deg, #09090c, #17171d 72%); box-shadow: 0 0 28px rgba(0,0,0,.72), inset 0 1px rgba(255,255,255,.08); }
       .upgrade-option.domain-upgrade, .current-card.domain-upgrade { border-color: rgba(194,145,255,.92); background: radial-gradient(circle at 16% 18%, rgba(255,255,255,.95) 0 1px, transparent 2px), radial-gradient(circle at 78% 27%, rgba(216,191,255,.9) 0 1px, transparent 2px), radial-gradient(circle at 64% 79%, rgba(255,255,255,.75) 0 1px, transparent 2px), radial-gradient(ellipse at 82% 7%, rgba(161,82,255,.52), transparent 44%), radial-gradient(ellipse at 12% 92%, rgba(77,44,154,.5), transparent 42%), linear-gradient(145deg, #12081f, #3c1763 52%, #18092b); box-shadow: 0 0 30px rgba(153,81,255,.3), inset 0 0 26px rgba(216,191,255,.08); }
+      .upgrade-option.rarity-tier-impossible.domain-upgrade, .current-card.rarity-tier-impossible.domain-upgrade { border-color: #f0f0f3; background: linear-gradient(145deg, #09090c, #17171d 72%); box-shadow: 0 0 28px rgba(0,0,0,.72), inset 0 1px rgba(255,255,255,.08); }
       .upgrade-option:disabled { cursor: default; opacity: .48; }
       .upgrade-icon { display: grid; flex: 0 0 clamp(48px, 8vh, 76px); width: clamp(48px, 8vh, 76px); height: clamp(48px, 8vh, 76px); place-items: center; border: 1px solid rgba(255,209,102,.2); border-radius: 16px; background: rgba(255, 209, 102, .12); color: var(--lantern-gold); font-size: clamp(1.5rem, 4vh, 2.5rem); }
       .upgrade-copy { display: flex; flex: 0 0 auto; min-width: 0; width: 100%; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; overflow: visible; padding: 0; }
@@ -505,7 +506,7 @@
           <div class="card upgrade-card">
             <div class="card-icon" aria-hidden="true">⬆</div>
             <h2>Choose your upgrade</h2>
-            <p class="card-copy">Choose 1 of 3 cards. Cards can be picked repeatedly, and higher rarities make each pick stronger.</p>
+            <p class="card-copy">Choose 1 of 3 cards. Each perk has one fixed rarity, and higher tiers offer stronger effects.</p>
             <div class="upgrade-list" id="upgrade-list"></div>
           </div>
         </div>
@@ -897,10 +898,11 @@
           { id: "breaker", name: "Breaker", icon: "✹", type: "Available to buy", perk: "Hits hard, but fires more slowly.", cost: 15000, stats: { health: 3, speed: 220, fireRate: .48, damage: 2 } },
           { id: "bulwark", name: "Bulwark", icon: "⬡", type: "Available to buy", perk: "Starts with 5 hearts, but moves slower.", cost: 20000, stats: { health: 5, speed: 185, fireRate: .3, damage: 1 } },
           { id: "sprinter", name: "Sprinter", icon: "➤", type: "Available to buy", perk: "Moves quickly, but only has 2 hearts.", cost: 25000, stats: { health: 2, speed: 295, fireRate: .3, damage: 1 } },
-          { id: "veteran", name: "Veteran", icon: "★", type: "Dungeon legend", requirement: "Reach Floor 25 or Level 25", unlock: "floor25", perk: "A hardened delver: 4 hearts and a quicker trigger.", stats: { health: 4, speed: 235, fireRate: .25, damage: 1 } },
-          { id: "warden", name: "Warden", icon: "⬟", type: "Dungeon legend", requirement: "Reach Floor 50", unlock: "floor50", perk: "A sturdy guardian: 5 hearts and a steady pace.", stats: { health: 5, speed: 215, fireRate: .29, damage: 1.15 } },
-          { id: "phantom", name: "Phantom", icon: "◈", type: "Dungeon legend", requirement: "Reach Floor 75", unlock: "floor75", perk: "A nimble shadow: quick movement and rapid shots.", stats: { health: 3, speed: 280, fireRate: .2, damage: .9 } },
-          { id: "abyss", name: "Abyss Walker", icon: "☄", type: "Dungeon legend", requirement: "Reach Floor 100", unlock: "floor100", perk: "A master of the deep: 5 hearts and heavy shots.", stats: { health: 5, speed: 245, fireRate: .29, damage: 1.8 } }
+          { id: "veteran", name: "Veteran", icon: "★", type: "Dungeon legend", requirement: "Reach Level 25", unlock: "level25", perk: "A hardened delver: 4 hearts and a quicker trigger.", stats: { health: 4, speed: 235, fireRate: .25, damage: 1 } },
+          { id: "warden", name: "Warden", icon: "⬟", type: "Dungeon legend", requirement: "Reach Level 50", unlock: "level50", perk: "A sturdy guardian: 5 hearts and a steady pace.", stats: { health: 5, speed: 215, fireRate: .29, damage: 1.15 } },
+          { id: "phantom", name: "Phantom", icon: "◈", type: "Dungeon legend", requirement: "Reach Level 75", unlock: "level75", perk: "A nimble shadow: quick movement and rapid shots.", stats: { health: 3, speed: 280, fireRate: .2, damage: .9 } },
+          { id: "abyss", name: "Abyss Walker", icon: "☄", type: "Dungeon legend", requirement: "Reach Level 100", unlock: "level100", perk: "A master of the deep: 5 hearts and heavy shots.", stats: { health: 5, speed: 245, fireRate: .29, damage: 1.8 } },
+          { id: "dungeon_master", name: "Dungeon Master", icon: "♛", type: "Secret", requirement: "Defeat The Dungeon Master", secret: true, perk: "A hidden ruler of the dungeon.", stats: { health: 5, speed: 245, fireRate: .26, damage: 1.5 } }
         ];
 
         const keys = new Set();
@@ -934,6 +936,9 @@
           riftstormDurationBonus: 0,
           riftstormDamageFraction: .35,
           riftstormSlashInterval: .2,
+          fireElementStacks: 0,
+          iceElementStacks: 0,
+          poisonElementStacks: 0,
           autoFire: false,
           dashTime: 0,
           dashReady: 0,
@@ -943,12 +948,12 @@
         };
         let backgroundDots = createBackgroundDots();
         const cardRarities = [
-          { id: "common", name: "Common", power: .65, weight: 65 },
+          { id: "common", name: "Common", power: .65, weight: 60 },
           { id: "rare", name: "Rare", power: .9, weight: 20 },
-          { id: "epic", name: "Epic", power: 1.4, weight: 9 },
-          { id: "legendary", name: "Legendary", power: 1.9, weight: 4 },
-          { id: "mythic", name: "Mythic", power: 2.8, weight: 2 },
-          { id: "impossible", name: "Impossible", power: 1, weight: .01 }
+          { id: "epic", name: "Epic", power: 1.4, weight: 10 },
+          { id: "legendary", name: "Legendary", power: 1.9, weight: 6 },
+          { id: "mythic", name: "Mythic", power: 2.8, weight: 3 },
+          { id: "impossible", name: "Impossible", power: 1, weight: 1 }
         ];
         function rarityUnits(power) {
           return Math.max(1, Math.ceil(power));
@@ -961,6 +966,7 @@
           { id: "dash", icon: "🔋", title: "Spark Reserve", description: "Recharge your dash faster.", apply: power => { player.dashCooldown = Math.max(.5, player.dashCooldown * (1 - .12 * power)); } },
           { id: "heart", icon: "💚", title: "Verdant Renewal", description: "Gain and restore hearts.", apply: power => { const hearts = rarityUnits(power); player.maxHealth += hearts; player.health = Math.min(player.maxHealth, player.health + hearts); } },
           { id: "fan", icon: "🪭", title: "Prism Array", description: "Add spread projectiles.", apply: power => { player.shotCount = Math.min(15, player.shotCount + rarityUnits(power)); } },
+          { id: "domain_binding", icon: "🔗", title: "Domain Binding", description: "Forfeit all future domain-card offers. Double damage, fire 45% faster, add 3 projectiles, increase projectile size by 40%, gain and restore 3 hearts, and increase movement and projectile speed by 50%.", unique: true, domainBinding: true, apply: () => { player.damage *= 2; player.fireRate *= .55; player.shotCount += 3; player.bulletSize *= 1.4; player.maxHealth += 3; player.health = Math.min(player.maxHealth, player.health + 3); player.speed *= 1.5; player.bulletSpeed *= 1.5; } },
           { id: "pierce", icon: "🗝️", title: "Needle Passage", description: "Shots pass through more enemies.", apply: power => { player.pierce += rarityUnits(power); } },
           { id: "longshot", icon: "🛣️", title: "Far Horizon", description: "Increase shot speed and range.", apply: power => { player.bulletSpeed *= 1 + .18 * power; player.bulletLife *= 1 + .18 * power; } },
           { id: "magnet", icon: "🧲", title: "Ember Tether", description: "Attract power orbs from farther away.", apply: power => { player.magnetRange += 70 * power; } },
@@ -998,12 +1004,54 @@
           { id: "stillpoint_convergence", icon: "💠", title: "Violet Convergence", description: "Extend Winter's Silence by 2 seconds.", unique: true, domainAffinity: "stillpoint", apply: () => { player.stillpointDurationBonus += 2; if (activeDomain?.id === "stillpoint") activeDomain.timeLeft += 2; } },
           { id: "riftstorm_severance", icon: "🪓", title: "Severing Horizon", description: "Extend Scarlet Divide by 2 seconds.", unique: true, domainAffinity: "riftstorm", apply: () => { player.riftstormDurationBonus += 2; if (activeDomain?.id === "riftstorm") activeDomain.timeLeft += 2; } },
           { id: "riftstorm_cinder", icon: "🔥", title: "Cinder Dividend", description: "Scarlet Divide slashes deal 50% of max HP.", unique: true, domainAffinity: "riftstorm", apply: () => { player.riftstormDamageFraction = .5; } },
-          { id: "riftstorm_aegis", icon: "🧿", title: "Woven Aegis", description: "Set Scarlet Divide's slash interval to 900 ms.", unique: true, domainAffinity: "riftstorm", apply: () => { player.riftstormSlashInterval = .9; } }
+          { id: "riftstorm_aegis", icon: "🧿", title: "Woven Aegis", description: "Set Scarlet Divide's slash interval to 900 ms.", unique: true, domainAffinity: "riftstorm", apply: () => { player.riftstormSlashInterval = .9; } },
+          { id: "domain_binding_force", icon: "💥", title: "Binding Force", description: "Increase damage by 200%.", unique: true, domainAffinity: "domain_binding", apply: () => { player.damage *= 3; } },
+          { id: "domain_binding_velocity", icon: "⚡", title: "Boundless Velocity", description: "Increase movement and projectile speed by 75%.", unique: true, domainAffinity: "domain_binding", apply: () => { player.speed *= 1.75; player.bulletSpeed *= 1.75; } },
+          { id: "domain_binding_barrage", icon: "🎇", title: "Binding Barrage", description: "Add 2 projectiles and fire 60% faster.", unique: true, domainAffinity: "domain_binding", apply: () => { player.shotCount += 2; player.fireRate *= .4; } },
+          { id: "elemental_fire", icon: "🔥", title: "Cinderbrand", description: "Shots burn enemies for 20% of projectile damage per second for 3 seconds. Repeated hits stack.", fixedPower: true, apply: () => { player.fireElementStacks++; } },
+          { id: "elemental_ice", icon: "❄️", title: "Rimebrand", description: "Shots slow enemies by 35% for 2 seconds. Repeated hits stack.", fixedPower: true, apply: () => { player.iceElementStacks++; } },
+          { id: "elemental_poison", icon: "☠️", title: "Venombrand", description: "Shots poison enemies for 12% of projectile damage per second for 3 seconds and slow them by 15% for 2 seconds. Repeated hits stack.", fixedPower: true, apply: () => { player.poisonElementStacks++; } },
+          { id: "quickstep", icon: "💨", title: "Quickstep", description: "Move a little faster.", apply: power => { player.speed *= 1 + .08 * power; } },
+          { id: "pinpoint_volley", icon: "🎯", title: "Pinpoint Volley", description: "Tighten your projectile spread.", apply: power => { player.spread = Math.max(.035, player.spread * (1 - .12 * power)); } },
+          { id: "brittle_edge", icon: "🪓", title: "Brittle Edge", description: "Deal more damage, but move slower.", apply: power => { player.damage += .45 * power; player.speed *= .9; } },
+          { id: "glass_comet", icon: "☄️", title: "Glass Comet", description: "Add projectiles and damage, but lose 1 max heart.", apply: power => { player.shotCount += rarityUnits(power); player.damage += .35 * power; player.maxHealth = Math.max(1, player.maxHealth - 1); player.health = Math.min(player.health, player.maxHealth); } },
+          { id: "nova_chamber", icon: "🌠", title: "Nova Chamber", description: "Add projectiles and greatly increase shot damage.", apply: power => { player.shotCount += rarityUnits(power); player.damage *= 1 + .5 * power; } }
         ];
         const domainChoices = [
-          { id: "stillpoint", icon: "🧊", title: "Winter's Silence", description: "Freeze enemies for 3 seconds; those still frozen at the end perish.", unique: true, domain: true, apply: () => {} },
-          { id: "riftstorm", icon: "🗡️", title: "Scarlet Divide", description: "Each slash cuts all visible enemies for 35% of max HP, scaled by your damage.", unique: true, domain: true, apply: () => {} }
+          { id: "stillpoint", icon: "🧊", title: "Winter's Silence", description: "Freeze enemies for 3 seconds; those still frozen at the end perish.", unique: true, domain: true, rarityId: "impossible", apply: () => {} },
+          { id: "riftstorm", icon: "🗡️", title: "Scarlet Divide", description: "Each slash cuts all visible enemies for 35% of max HP, scaled by your damage.", unique: true, domain: true, rarityId: "impossible", apply: () => {} }
         ];
+        const upgradeRarityById = new Map([
+          ["autofire", "common"], ["rapid", "common"], ["damage", "common"], ["speed", "common"],
+          ["dash", "common"], ["heart", "common"], ["fan", "common"], ["magnet", "common"],
+          ["learner", "common"], ["bounty", "common"], ["combo_master", "common"], ["dash_charge", "common"],
+          ["orb_cache", "common"], ["emergency_rations", "common"], ["quickstep", "common"],
+          ["pierce", "rare"], ["longshot", "rare"], ["armor", "rare"], ["ram", "rare"],
+          ["bigshot", "rare"], ["deadeye", "rare"], ["second_skin", "rare"], ["long_fuse", "rare"],
+          ["treasure_hunter", "rare"], ["phase_drive", "rare"], ["apex_rounds", "rare"],
+          ["magnetic_surge", "rare"], ["pinpoint_volley", "rare"], ["stillpoint_convergence", "rare"],
+          ["riftstorm_severance", "rare"], ["overcharge", "rare"],
+          ["glass", "epic"], ["bloodpact", "epic"], ["ironweight", "epic"], ["volley", "epic"],
+          ["adrenaline", "epic"], ["bastion", "epic"], ["scatter_core", "epic"],
+          ["brittle_edge", "epic"], ["stillpoint_vortex", "epic"], ["stillpoint_reversal", "epic"],
+          ["riftstorm_aegis", "epic"],
+          ["brutaltrade", "legendary"], ["glass_engine", "legendary"],
+          ["rapid_barrage", "legendary"], ["glass_comet", "legendary"], ["impact_rounds", "legendary"],
+          ["riftstorm_cinder", "legendary"],
+          ["domain_binding_force", "mythic"], ["domain_binding_velocity", "mythic"],
+          ["domain_binding_barrage", "mythic"], ["elemental_fire", "mythic"], ["elemental_ice", "mythic"],
+          ["elemental_poison", "mythic"], ["nova_chamber", "mythic"], ["overdrive", "mythic"],
+          ["domain_binding", "impossible"]
+        ]);
+        if (upgradeChoices.some(upgrade => !upgradeRarityById.has(upgrade.id))) {
+          throw new Error("Every upgrade card must have one fixed rarity.");
+        }
+
+        function getUpgradeRarity(upgrade) {
+          const rarityId = upgrade.rarityId || upgradeRarityById.get(upgrade.id);
+          return cardRarities.find(rarity => rarity.id === rarityId);
+        }
+
         const domainOfferChance = .02;
         const cardSynergies = [
           { id: "shatterstorm", cards: ["fan", "pierce"], title: "Shatterstorm", description: "+1 pierce.", apply: () => { player.pierce++; } },
@@ -1041,8 +1089,11 @@
         let activeSynergies = [];
         let bullets = [];
         let enemyBullets = [];
+        let bossHazards = [];
+        let secretCharacterUnlockPending = false;
         let enemies = [];
         let ownedDomains = [];
+        let domainBindingAcquired = false;
         let domainPerkOfferIndex = 0;
         let domainCooldown = 0;
         let activeDomain = null;
@@ -1712,6 +1763,7 @@
           const grid = document.querySelector("#character-grid");
           grid.replaceChildren();
           for (const character of characters) {
+            if (character.secret && !isCharacterUnlocked(character)) continue;
             const owned = isCharacterUnlocked(character);
             const selected = profile.selected === character.id;
             const card = document.createElement("article");
@@ -1781,13 +1833,13 @@
           profile.bestFloor = Math.max(profile.bestFloor, floor);
           const newlyUnlocked = [];
           for (const character of characters) {
-            if (character.unlock === "floor25" && Math.max(profile.bestFloor, profile.bestLevel) >= 25) {
+            if (character.unlock === "level25" && profile.bestLevel >= 25) {
               newlyUnlocked.push(character);
-            } else if (character.unlock === "floor50" && profile.bestFloor >= 50) {
+            } else if (character.unlock === "level50" && profile.bestLevel >= 50) {
               newlyUnlocked.push(character);
-            } else if (character.unlock === "floor75" && profile.bestFloor >= 75) {
+            } else if (character.unlock === "level75" && profile.bestLevel >= 75) {
               newlyUnlocked.push(character);
-            } else if (character.unlock === "floor100" && profile.bestFloor >= 100) {
+            } else if (character.unlock === "level100" && profile.bestLevel >= 100) {
               newlyUnlocked.push(character);
             }
           }
@@ -1988,7 +2040,11 @@
         function drawEnemy(enemy) {
           ctx.save();
           ctx.translate(enemy.x, enemy.y);
-          const tint = enemy.domainFrozen ? "#a8f4ff" : enemyColors[enemy.kind] || enemyColors.chaser;
+          const effects = enemy.elementalEffects;
+          const elementalTint = effects?.ice.slowTimeLeft > 0 ? "#8de4ff"
+            : effects?.poison.slowTimeLeft > 0 ? "#9de34f"
+              : effects?.fire.timeLeft > 0 ? "#ff7945" : null;
+          const tint = enemy.domainFrozen ? "#a8f4ff" : elementalTint || enemyColors[enemy.kind] || enemyColors.chaser;
           ctx.shadowColor = tint;
           ctx.shadowBlur = settings.simpleMode || settings.reducedMotion ? 0 : enemy.kind === "boss" ? 28 : 16;
           ctx.fillStyle = tint;
@@ -2127,6 +2183,102 @@
           ctx.restore();
         }
 
+        function drawBossHazards() {
+          for (const hazard of bossHazards) {
+            const warning = hazard.phase === "warning";
+            ctx.save();
+            ctx.globalAlpha = warning ? .45 + Math.sin(performance.now() * .025) * .2 : .9;
+            ctx.shadowBlur = settings.simpleMode || settings.reducedMotion ? 0 : 18;
+            if (hazard.type === "meteor") {
+              ctx.beginPath();
+              ctx.arc(hazard.x, hazard.y, hazard.radius, 0, Math.PI * 2);
+              ctx.fillStyle = warning ? "rgba(255, 74, 54, .12)" : "rgba(255, 74, 54, .68)";
+              ctx.strokeStyle = warning ? "#ffbe72" : "#ff513d";
+              ctx.lineWidth = 4;
+              if (warning) ctx.setLineDash([9, 7]);
+              ctx.fill();
+              ctx.stroke();
+            } else if (hazard.type === "cleave") {
+              ctx.beginPath();
+              ctx.moveTo(hazard.x, hazard.y);
+              ctx.arc(hazard.x, hazard.y, hazard.radius,
+                hazard.angle - hazard.halfAngle, hazard.angle + hazard.halfAngle);
+              ctx.closePath();
+              ctx.fillStyle = warning ? "rgba(255, 80, 68, .15)" : "rgba(255, 65, 50, .72)";
+              ctx.strokeStyle = warning ? "#ffb36b" : "#ff5748";
+              ctx.lineWidth = 3;
+              ctx.fill();
+              ctx.stroke();
+            } else {
+              ctx.beginPath();
+              ctx.moveTo(hazard.x1, hazard.y1);
+              ctx.lineTo(hazard.x2, hazard.y2);
+              ctx.strokeStyle = hazard.type === "laser"
+                ? warning ? "#ff9b69" : "#ff442f"
+                : warning ? "#ffd0a1" : "#f7e7d2";
+              ctx.lineWidth = warning ? Math.max(3, hazard.thickness * .35) : hazard.thickness;
+              ctx.lineCap = "round";
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        }
+
+        function distanceToSegment(x, y, x1, y1, x2, y2) {
+          const dx = x2 - x1;
+          const dy = y2 - y1;
+          const lengthSquared = dx * dx + dy * dy;
+          const amount = lengthSquared ? Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / lengthSquared)) : 0;
+          return Math.hypot(x - (x1 + amount * dx), y - (y1 + amount * dy));
+        }
+
+        function updateBossHazards(dt) {
+          bossHazards = bossHazards.filter(hazard => {
+            if (!enemies.includes(hazard.owner)) return false;
+            hazard.timeLeft -= dt;
+            if (hazard.phase === "warning" && hazard.timeLeft <= 0) {
+              hazard.phase = "active";
+              hazard.timeLeft = hazard.duration;
+              if (hazard.type === "meteor") {
+                burst(hazard.x, hazard.y, "#ff6d43", 30);
+                if (settings.screenShake && !settings.reducedMotion && !settings.simpleMode) screenShake = 12;
+              }
+            }
+            if (hazard.phase === "active" && !hazard.hit && player.invulnerable <= 0 && player.dashTime <= 0) {
+              let hit = false;
+              if (hazard.type === "meteor") {
+                hit = Math.hypot(player.x - hazard.x, player.y - hazard.y) < player.radius + hazard.radius;
+              } else if (hazard.type === "cleave") {
+                const dx = player.x - hazard.x;
+                const dy = player.y - hazard.y;
+                const angle = Math.atan2(dy, dx);
+                const angleDifference = Math.atan2(Math.sin(angle - hazard.angle), Math.cos(angle - hazard.angle));
+                hit = Math.hypot(dx, dy) < hazard.radius + player.radius
+                  && Math.abs(angleDifference) <= hazard.halfAngle;
+              } else {
+                hit = distanceToSegment(player.x, player.y, hazard.x1, hazard.y1, hazard.x2, hazard.y2)
+                  < player.radius + hazard.thickness / 2;
+              }
+              if (hit) {
+                hazard.hit = true;
+                player.health = Math.max(0, player.health - hazard.damage);
+                player.invulnerable = player.invulnerabilityDuration;
+                if (settings.screenShake && !settings.reducedMotion && !settings.simpleMode) screenShake = 9;
+                burst(player.x, player.y, "#ff8296", 16);
+                playSound("hit");
+                setMessage(`${hazard.owner.bossName} struck you!`, 1.4);
+                updateHud();
+                if (player.health <= 0) {
+                  endRun();
+                  return false;
+                }
+              }
+            }
+            return hazard.timeLeft > 0;
+          });
+          return state === "over";
+        }
+
         function drawOrb(orb, now) {
           ctx.save();
           ctx.translate(orb.x, orb.y);
@@ -2208,6 +2360,7 @@
           }
           drawArena(now);
           drawDomainEffects(now);
+          drawBossHazards();
           for (const orb of orbs) drawOrb(orb, now);
           for (const bullet of bullets) drawBullet(bullet);
           for (const bullet of enemyBullets) drawEnemyBullet(bullet);
@@ -2218,7 +2371,7 @@
           drawFloorLabel();
           const boss = enemies.find(enemy => enemy.kind === "boss");
           bossBanner.hidden = !boss;
-          if (boss) bossHealthLabel.textContent = `FLOOR ${floor} · ${Math.ceil(boss.health)} / ${boss.maxHealth}`;
+          if (boss) bossHealthLabel.textContent = `${boss.bossName || `FLOOR ${floor}`} · ${Math.ceil(boss.health)} / ${boss.maxHealth}`;
           ctx.restore();
         }
 
@@ -2309,6 +2462,7 @@
             attackCooldown: 1.2 + Math.random() * .8,
             chargeTime: 0, chargeX: 0, chargeY: 0,
             fuseTime: 0, teleportCooldown: 4 + Math.random() * 2,
+            elementalEffects: createElementalEffects(),
             dashHit: false
           };
           enemies.push(enemy);
@@ -2319,6 +2473,59 @@
           if (enemy.domainFrozen) return;
           enemy.domainFrozen = true;
           enemy.domainFreezeTimer = Math.max(.75, 3 - player.stillpointFreezeReduction);
+        }
+
+        function createElementalEffects() {
+          const createEffect = () => ({ stacks: 0, timeLeft: 0, slowTimeLeft: 0, tickTimer: 0, damagePerSecond: 0 });
+          return { fire: createEffect(), ice: createEffect(), poison: createEffect() };
+        }
+
+        function addElementalStacks(enemy, type, stacks, duration, damagePerSecond = 0, slowDuration = 0) {
+          if (!stacks) return;
+          const effect = enemy.elementalEffects[type];
+          effect.stacks += stacks;
+          effect.timeLeft = duration;
+          effect.slowTimeLeft = slowDuration;
+          effect.damagePerSecond += damagePerSecond * stacks;
+        }
+
+        function applyElementalEffects(enemy, bullet) {
+          if (!enemy.elementalEffects) enemy.elementalEffects = createElementalEffects();
+          addElementalStacks(enemy, "fire", bullet.fireElementStacks, 3, bullet.damage * .2);
+          addElementalStacks(enemy, "ice", bullet.iceElementStacks, 2, 0, 2);
+          addElementalStacks(enemy, "poison", bullet.poisonElementStacks, 3, bullet.damage * .12, 2);
+        }
+
+        function updateElementalEffects(enemy, dt) {
+          if (!enemy.elementalEffects) enemy.elementalEffects = createElementalEffects();
+          let movementMultiplier = 1;
+          let damage = 0;
+          for (const [type, effect] of Object.entries(enemy.elementalEffects)) {
+            if (effect.timeLeft <= 0 && effect.slowTimeLeft <= 0) continue;
+            const activeTime = Math.min(dt, effect.timeLeft);
+            const slowActiveTime = Math.min(dt, effect.slowTimeLeft);
+            if ((type === "ice" || type === "poison") && slowActiveTime > 0 && dt > 0) {
+              const slowPerStack = type === "ice" ? .35 : .15;
+              const remainingSpeed = Math.max(.1, Math.pow(1 - slowPerStack, effect.stacks));
+              movementMultiplier *= Math.pow(remainingSpeed, slowActiveTime / dt);
+            }
+            if (activeTime > 0 && effect.damagePerSecond > 0) {
+              effect.tickTimer += activeTime;
+              while (effect.tickTimer >= .5) {
+                effect.tickTimer -= .5;
+                damage += effect.damagePerSecond * .5;
+              }
+            }
+            effect.timeLeft -= dt;
+            effect.slowTimeLeft -= dt;
+            if (effect.timeLeft <= 0 && effect.slowTimeLeft <= 0) {
+              effect.stacks = 0;
+              effect.tickTimer = 0;
+              effect.damagePerSecond = 0;
+            }
+          }
+          if (damage > 0) damageEnemy(enemy, damage, enemy.x, enemy.y, "#ff8b4e", 0);
+          return movementMultiplier;
         }
 
         function activateDomain() {
@@ -2356,25 +2563,198 @@
           return Math.floor(floor / (endlessMode ? 4 : 5));
         }
 
+        const milestoneBossSpecs = {
+          25: { id: "butcher", name: "The Butcher", healthMultiplier: 4, speedBonus: 18, contactDamage: 2 },
+          50: { id: "reaper", name: "The Reaper", healthMultiplier: 5, speedBonus: 24, contactDamage: 2 },
+          75: { id: "dark_lord", name: "The Dark Lord", healthMultiplier: 6, speedBonus: 20, contactDamage: 2 },
+          100: { id: "dungeon_master", name: "The Dungeon Master", healthMultiplier: 8, speedBonus: 28, contactDamage: 3 }
+        };
+
+        function currentEnemyLimit() {
+          return settings.simpleMode ? 12 : endlessMode ? 120 : 100;
+        }
+
+        function summonEnemyHorde(boss, count, healthFraction) {
+          for (let i = 0; i < count && enemies.length < currentEnemyLimit(); i++) {
+            spawnEnemy();
+            const minion = enemies[enemies.length - 1];
+            minion.summonedByBoss = boss.bossId;
+            minion.health = Math.max(1, Math.ceil(minion.health * healthFraction));
+            minion.maxHealth = minion.health;
+            minion.points = Math.max(20, Math.round(minion.points * healthFraction));
+            minion.contactDamage = boss.bossId === "dungeon_master" ? 2 : 1;
+          }
+        }
+
+        function spawnBossGhost(owner, bossId) {
+          if (enemies.length >= currentEnemyLimit()) return;
+          const sourceFloor = { butcher: 25, reaper: 50, dark_lord: 75 }[bossId];
+          const spec = milestoneBossSpecs[sourceFloor];
+          if (!spec) return;
+          const angle = Math.random() * Math.PI * 2;
+          const sourceHealth = (55 + sourceFloor * 5) * spec.healthMultiplier;
+          const health = Math.max(1, Math.ceil(sourceHealth * .35));
+          const ghost = {
+            x: Math.max(30, Math.min(width - 30, owner.x + Math.cos(angle) * 100)),
+            y: Math.max(30, Math.min(height - 30, owner.y + Math.sin(angle) * 100)),
+            radius: 27,
+            health,
+            maxHealth: health,
+            speed: 58 + difficultyTier() * 3,
+            points: Math.round(600 + sourceFloor * 20),
+            kind: "boss",
+            bossId,
+            bossName: `${spec.name} (Ghost)`,
+            isGhost: true,
+            contactDamage: 2,
+            attackCooldown: 1.8,
+            attackIndex: 0,
+            elementalEffects: createElementalEffects(),
+            dashHit: false
+          };
+          enemies.push(ghost);
+          if (activeDomain?.id === "stillpoint") freezeEnemyForDomain(ghost);
+        }
+
+        function spawnBossHazard(owner, hazard) {
+          bossHazards.push({
+            ...hazard,
+            owner,
+            phase: "warning",
+            timeLeft: hazard.warningTime,
+            hit: false
+          });
+        }
+
+        function startButcherCleave(boss) {
+          spawnBossHazard(boss, {
+            type: "cleave",
+            x: boss.x,
+            y: boss.y,
+            angle: Math.atan2(player.y - boss.y, player.x - boss.x),
+            radius: 190,
+            halfAngle: Math.PI / 3,
+            warningTime: .6,
+            duration: .24,
+            damage: boss.isGhost ? 2 : 2
+          });
+        }
+
+        function startReaperSlash(boss) {
+          const vertical = boss.attackIndex++ % 2 === 0;
+          spawnBossHazard(boss, {
+            type: "slash",
+            x1: vertical ? player.x : 0,
+            y1: vertical ? 0 : player.y,
+            x2: vertical ? player.x : width,
+            y2: vertical ? height : player.y,
+            thickness: 32,
+            warningTime: .32,
+            duration: .18,
+            damage: boss.isGhost ? 2 : 2
+          });
+        }
+
+        function summonDarkLordHorde(boss) {
+          summonEnemyHorde(boss, boss.isGhost ? 3 : 8, boss.isGhost ? .5 : .4);
+          setMessage(`${boss.bossName} summons a horde!`, 2);
+        }
+
+        function startDungeonMasterLasers(boss, pattern) {
+          const lines = pattern === "plus"
+            ? [
+              [width / 2, 0, width / 2, height],
+              [0, height / 2, width, height / 2]
+            ]
+            : [
+              [0, 0, width, height],
+              [width, 0, 0, height]
+            ];
+          for (const [x1, y1, x2, y2] of lines) {
+            spawnBossHazard(boss, {
+              type: "laser",
+              x1, y1, x2, y2,
+              thickness: 28,
+              warningTime: .7,
+              duration: .38,
+              damage: 3
+            });
+          }
+          setMessage(`The Dungeon Master ignites the arena with a ${pattern.toUpperCase()} of fire!`, 2.2);
+        }
+
+        function updateNamedBoss(boss, dt) {
+          if (!boss.bossId) return false;
+          boss.attackCooldown -= dt;
+          if (boss.attackCooldown > 0) return true;
+          if (boss.bossId === "butcher") {
+            startButcherCleave(boss);
+            boss.attackCooldown = boss.isGhost ? 2.4 : 2.8;
+          } else if (boss.bossId === "reaper") {
+            startReaperSlash(boss);
+            boss.attackCooldown = boss.isGhost ? 1.8 : 2.2;
+          } else if (boss.bossId === "dark_lord") {
+            summonDarkLordHorde(boss);
+            boss.attackCooldown = boss.isGhost ? 7 : 5.5;
+          } else if (boss.bossId === "dungeon_master") {
+            const attack = boss.attackIndex++ % 6;
+            if (attack === 0) {
+              summonEnemyHorde(boss, 6, .7);
+              setMessage("The Dungeon Master summons a horde of dungeon creatures!", 2.2);
+            } else if (attack === 1 || attack === 5) {
+              const radius = 105;
+              spawnBossHazard(boss, {
+                type: "meteor",
+                x: radius + Math.random() * (width - radius * 2),
+                y: radius + Math.random() * (height - radius * 2),
+                radius,
+                warningTime: .9,
+                duration: .28,
+                damage: 3
+              });
+              setMessage("The Dungeon Master calls down an asteroid!", 2);
+            } else if (attack === 2) {
+              startDungeonMasterLasers(boss, "plus");
+            } else if (attack === 3) {
+              startDungeonMasterLasers(boss, "x");
+            } else {
+              for (const bossId of ["butcher", "reaper", "dark_lord"]) spawnBossGhost(boss, bossId);
+              setMessage("The Dungeon Master summons the ghosts of fallen bosses!", 2.5);
+            }
+            boss.attackCooldown = 3.4;
+          }
+          return true;
+        }
+
         function spawnBoss() {
           discoverEnemy("boss");
           const tier = difficultyTier();
+          const spec = milestoneBossSpecs[floor];
+          const baseHealth = 55 + floor * 5;
+          const bossName = spec?.name || "Dungeon Boss";
+          const health = Math.round(baseHealth * (spec?.healthMultiplier || 1));
           const boss = {
             x: width / 2,
             y: -50,
-            radius: 34,
-            health: 55 + floor * 5,
-            speed: 48 + tier * 4,
+            radius: spec ? 42 : 34,
+            health,
+            speed: 48 + tier * 4 + (spec?.speedBonus || 0),
             points: 900 + floor * 80,
             kind: "boss",
-            maxHealth: 55 + floor * 5,
-            attackCooldown: 2,
+            bossId: spec?.id || null,
+            bossName,
+            isGhost: false,
+            contactDamage: spec?.contactDamage || 1,
+            maxHealth: health,
+            attackCooldown: spec ? 2.4 : 2,
+            attackIndex: 0,
+            elementalEffects: createElementalEffects(),
             dashHit: false
           };
           enemies.push(boss);
           enemyBullets = [];
-          floatingText.push({ x: width / 2, y: 95, text: `BOSS · FLOOR ${floor}`, color: "#ff7189", life: 2.2 });
-          setMessage(`Boss floor ${floor}! Watch for the volley and keep moving.`, 3);
+          floatingText.push({ x: width / 2, y: 95, text: `${bossName.toUpperCase()} · FLOOR ${floor}`, color: "#ff7189", life: 2.2 });
+          setMessage(`${bossName} has appeared on floor ${floor}!`, 3);
           playSound("boss");
         }
 
@@ -2453,16 +2833,33 @@
         function defeatEnemy(enemy) {
           enemies = enemies.filter(target => target !== enemy);
           if (enemy.kind === "boss") {
-            bossesDefeated++;
+            if (!enemy.isGhost) bossesDefeated++;
             enemyBullets = [];
-            for (let orb = 0; orb < 5; orb++) {
+            bossHazards = bossHazards.filter(hazard => hazard.owner !== enemy);
+            let unlockedSecretCharacter = false;
+            if (enemy.bossId === "dungeon_master" && !enemy.isGhost) {
+              const character = characters.find(item => item.id === "dungeon_master");
+              enemies = [];
+              bossHazards = [];
+              floorEnemiesSpawned = floorSpawnGoal;
+              if (character && !profile.owned.includes(character.id)) {
+                profile.owned.push(character.id);
+                saveProfile();
+                unlockedSecretCharacter = true;
+                secretCharacterUnlockPending = true;
+              }
+            }
+            for (let orb = 0; orb < (enemy.isGhost ? 0 : 5); orb++) {
               dropOrb(enemy.x + (Math.random() - .5) * 55, enemy.y + (Math.random() - .5) * 55, 7);
             }
             burst(enemy.x, enemy.y, enemyColors.boss, 42);
-            setMessage(`Boss defeated! Floor ${floor} reward claimed.`, 2.5);
+            setMessage(unlockedSecretCharacter
+              ? "The Dungeon Master is defeated! Secret character unlocked."
+              : `${enemy.bossName || "Boss"} defeated! Floor ${floor} reward claimed.`, 3);
             playSound("victory");
+            if (enemy.isGhost) dropOrb(enemy.x, enemy.y, 7);
           }
-          if (enemy.kind === "splitter") {
+          if (enemy.kind === "splitter" && !enemy.summonedByBoss) {
             for (let i = 0; i < 2; i++) {
               const angle = Math.random() * Math.PI * 2;
               enemies.push({
@@ -2490,14 +2887,19 @@
           score += points;
           floatingText.push({ x: enemy.x, y: enemy.y - 12, text: combo > 1 ? `+${points}  x${combo}` : `+${points}`, color: combo > 1 ? "#83f2cf" : "#ffd389", life: .8 });
           burst(enemy.x, enemy.y, enemyColors[enemy.kind] || enemyColors.chaser, 13);
-          if (enemy.kind !== "boss") dropOrb(enemy.x, enemy.y, 6);
+          if (enemy.kind !== "boss" || enemy.isGhost) dropOrb(enemy.x, enemy.y, 6);
         }
 
         function collectOrb(orb) {
           orbs = orbs.filter(item => item !== orb);
-          xp += player.xpPerOrb;
-          floatingText.push({ x: player.x, y: player.y - 25, text: `+${player.xpPerOrb} POWER`, color: "#ffd166", life: .7 });
+          const orbExperience = getOrbExperience();
+          xp = Math.min(Number.MAX_SAFE_INTEGER, xp + orbExperience);
+          floatingText.push({ x: player.x, y: player.y - 25, text: `+${orbExperience} POWER`, color: "#ffd166", life: .7 });
           levelUpIfReady();
+        }
+
+        function getOrbExperience() {
+          return Math.min(Number.MAX_SAFE_INTEGER, Math.max(1, Math.ceil(player.xpPerOrb * xpNeeded / 5)));
         }
 
         function levelUpIfReady() {
@@ -2556,26 +2958,24 @@
           return info;
         }
 
-        function rollCardRarity(includeImpossible = true) {
-          const availableRarities = includeImpossible
-            ? cardRarities
-            : cardRarities.filter(rarity => rarity.id !== "impossible");
+        function rollCardRarity(availableRarities = cardRarities) {
           const totalWeight = availableRarities.reduce((total, rarity) => total + rarity.weight, 0);
           let roll = Math.random() * totalWeight;
           for (const rarity of availableRarities) {
             roll -= rarity.weight;
             if (roll < 0) return rarity;
           }
-          return cardRarities[0];
+          return availableRarities[0];
         }
 
-        function rarityTag(rarity, count = 0) {
+        function rarityTag(rarity, count = 0, fixedPower = false) {
           const tag = document.createElement("span");
           tag.className = `rarity-tag rarity-${rarity.id}`;
-          tag.textContent = count ? `${rarity.name} ×${count}`
-            : rarity.id === "impossible" ? rarity.name : `${rarity.name} · ×${rarity.power}`;
-          tag.title = rarity.id === "impossible" ? "Impossible rarity is not offered during domain testing."
-            : `${rarity.name} rarity: the card's main bonus is multiplied by ${rarity.power}.`;
+          tag.textContent = count ? `${rarity.name} ×${count}` : rarity.name;
+          tag.title = rarity.id === "impossible"
+            ? "Impossible cards are exceptionally powerful; Domain Binding also forfeits future domain-card offers."
+            : fixedPower ? `${rarity.name} card: its listed effect is fixed.`
+              : `${rarity.name} card: its effects are fixed to this perk, not rolled as another rarity variant.`;
           return tag;
         }
 
@@ -2584,36 +2984,31 @@
           const list = document.querySelector("#upgrade-list");
           list.replaceChildren();
           const chosenDomain = ownedDomains[0];
-          const domainPerks = upgradeChoices.filter(upgrade => upgrade.domainAffinity === chosenDomain
+          const perkAffinity = domainBindingAcquired ? "domain_binding" : chosenDomain;
+          const domainPerks = upgradeChoices.filter(upgrade => upgrade.domainAffinity === perkAffinity
             && !runCardCounts[upgrade.id]);
-          const eligible = upgradeChoices.filter(upgrade => !upgrade.domainAffinity
-            && (!upgrade.unique || !runCardCounts[upgrade.id]));
-          for (let i = eligible.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [eligible[i], eligible[j]] = [eligible[j], eligible[i]];
-          }
-          const availableDomains = chosenDomain
-            ? []
-            : domainChoices.filter(domain => !runCardCounts[domain.id]);
           offeredUpgrades = [];
-          const commonRarity = cardRarities[0];
-          const domainOfferRolled = Math.random() < domainOfferChance;
-          if (availableDomains.length && domainOfferRolled) {
-            offeredUpgrades.push(...availableDomains.map(domain => ({ ...domain, rarity: commonRarity })));
-          } else if (domainPerks.length && domainOfferRolled) {
+          if (domainPerks.length && Math.random() < domainOfferChance) {
             const perk = domainPerks[domainPerkOfferIndex % domainPerks.length];
             domainPerkOfferIndex = (domainPerkOfferIndex + 1) % domainPerks.length;
-            offeredUpgrades.push({ ...perk, rarity: commonRarity });
+            offeredUpgrades.push({ ...perk, rarity: getUpgradeRarity(perk) });
           }
-          let regularIndex = 0;
+
           while (offeredUpgrades.length < 3) {
-            const rarity = rollCardRarity(false);
-            if (eligible.length) {
-              offeredUpgrades.push({ ...eligible[regularIndex % eligible.length], rarity });
-              regularIndex++;
-            } else {
-              break;
-            }
+            const candidates = [...upgradeChoices, ...domainChoices].filter(upgrade =>
+              !upgrade.domainAffinity
+              && (!upgrade.unique || !runCardCounts[upgrade.id])
+              && !(upgrade.domain && (ownedDomains.length > 0 || domainBindingAcquired || runCardCounts[upgrade.id]))
+              && !(upgrade.domainBinding && (ownedDomains.length > 0 || domainBindingAcquired || runCardCounts[upgrade.id]))
+              && !offeredUpgrades.some(offered => offered.id === upgrade.id));
+            const availableRarities = cardRarities.filter(rarity => candidates.some(upgrade =>
+              (upgrade.rarityId || upgradeRarityById.get(upgrade.id)) === rarity.id));
+            if (!availableRarities.length) break;
+            const rarity = rollCardRarity(availableRarities);
+            const rarityCandidates = candidates.filter(upgrade =>
+              (upgrade.rarityId || upgradeRarityById.get(upgrade.id)) === rarity.id);
+            const upgrade = rarityCandidates[Math.floor(Math.random() * rarityCandidates.length)];
+            offeredUpgrades.push({ ...upgrade, rarity });
           }
           for (const upgrade of offeredUpgrades) {
             const button = document.createElement("button");
@@ -2628,7 +3023,8 @@
             title.textContent = upgrade.title;
             const titleRow = document.createElement("span");
             titleRow.className = "upgrade-title-row";
-            titleRow.append(title, rarityTag(upgrade.rarity));
+            titleRow.append(title, rarityTag(upgrade.rarity,
+              0, upgrade.fixedPower || upgrade.domain || upgrade.domainAffinity));
             const description = document.createElement("small");
             description.textContent = upgrade.description;
             const synergy = getSynergyPreview(upgrade.id);
@@ -2653,8 +3049,10 @@
 
         function chooseUpgrade(upgrade) {
           if ((upgrade.unique && runCardCounts[upgrade.id])
-            || (upgrade.domain && ownedDomains.length > 0)
-            || (upgrade.domainAffinity && upgrade.domainAffinity !== ownedDomains[0])
+            || (upgrade.domain && (ownedDomains.length > 0 || domainBindingAcquired))
+            || (upgrade.domainBinding && ownedDomains.length > 0)
+            || (upgrade.domainAffinity && upgrade.domainAffinity !== ownedDomains[0]
+              && !(domainBindingAcquired && upgrade.domainAffinity === "domain_binding"))
             || state !== "upgrade" || !offeredUpgrades.includes(upgrade)) return;
           runCardCounts[upgrade.id] = (runCardCounts[upgrade.id] || 0) + 1;
           runCardPickCount++;
@@ -2662,6 +3060,7 @@
           runCardRarities[upgrade.id][upgrade.rarity.id] = (runCardRarities[upgrade.id][upgrade.rarity.id] || 0) + 1;
           upgrade.apply(upgrade.rarity.power);
           if (upgrade.domain) ownedDomains.push(upgrade.id);
+          if (upgrade.domainBinding) domainBindingAcquired = true;
           activateCardSynergies(upgrade.id);
           offeredUpgrades = [];
           upgradeOverlay.hidden = true;
@@ -2670,7 +3069,9 @@
           state = "playing";
           setMessage(upgrade.domain
             ? `${upgrade.title} acquired. Its perks are unlocked; press Q, controller Y, or the Domain button to activate.`
-            : `${upgrade.title} acquired.`);
+            : upgrade.domainBinding
+              ? "Domain Binding acquired. Its one-time perk cards may appear in future level-up offers."
+              : `${upgrade.title} acquired.`);
           lastFrame = performance.now();
           requestAnimationFrame(loop);
         }
@@ -2764,7 +3165,8 @@
             rarityList.className = "current-card-rarities";
             for (const rarity of cardRarities) {
               const rarityCount = rarityCounts[rarity.id] || 0;
-              if (rarityCount) rarityList.append(rarityTag(rarity, rarityCount));
+              if (rarityCount) rarityList.append(rarityTag(rarity, rarityCount,
+                upgrade.fixedPower || upgrade.domain || upgrade.domainAffinity || upgrade.domainBinding));
             }
             card.append(rarityList);
             const synergies = cardSynergies.filter(synergy => activeSynergies.includes(synergy.id) && synergy.cards.includes(upgrade.id));
@@ -2837,6 +3239,9 @@
               radius: player.bulletSize,
               damage: player.damage,
               pierce: player.pierce,
+              fireElementStacks: player.fireElementStacks,
+              iceElementStacks: player.iceElementStacks,
+              poisonElementStacks: player.poisonElementStacks,
               hitEnemies: new Set(),
               life: player.bulletLife
             });
@@ -2847,6 +3252,7 @@
 
         function advanceFloor() {
           floor++;
+          bossHazards = [];
           floorElapsed = 0;
           floorEnemiesSpawned = 0;
           floorSpawnGoal = calculateFloorSpawnGoal();
@@ -2879,6 +3285,7 @@
           }
           restRemaining = 5;
           enemyBullets = [];
+          bossHazards = [];
           bullets = [];
           particles = [];
           floatingText = [];
@@ -2993,6 +3400,8 @@
 
           for (const enemy of [...enemies]) {
             if (!enemies.includes(enemy)) continue;
+            const elementalSlow = updateElementalEffects(enemy, dt);
+            if (!enemies.includes(enemy)) continue;
             if (activeDomain?.id === "stillpoint" && !enemy.domainFrozen) freezeEnemyForDomain(enemy);
             if (enemy.domainFrozen) {
               if (activeDomain?.id === "stillpoint" && enemy.domainFreezeTimer > 0) {
@@ -3023,7 +3432,7 @@
             let direction = 1;
             let moveX = dx / distance;
             let moveY = dy / distance;
-            let movementSpeed = enemy.speed;
+            let movementSpeed = enemy.speed * elementalSlow;
             if (enemy.kind === "sentry") {
               enemy.attackCooldown -= dt;
               if (distance < 190) direction = -1;
@@ -3035,7 +3444,8 @@
                     x: enemy.x, y: enemy.y,
                     vx: dx / distance * shotSpeed,
                     vy: dy / distance * shotSpeed,
-                    radius: settings.simpleMode ? 4 : 5, life: 3
+                    radius: settings.simpleMode ? 4 : 5, life: 3,
+                    damage: enemy.summonedByBoss === "dungeon_master" ? 2 : 1
                   });
                 }
                 enemy.attackCooldown = Math.max(.85, 2.4 - tier * .08);
@@ -3056,7 +3466,7 @@
                 moveY = enemy.chargeY;
                 movementSpeed *= 3;
               }
-            } else if (enemy.kind === "boss") {
+            } else if (enemy.kind === "boss" && !updateNamedBoss(enemy, dt)) {
               enemy.attackCooldown -= dt;
               if (enemy.attackCooldown <= 0) {
                 const shotCount = settings.simpleMode ? 6 : 10;
@@ -3071,7 +3481,8 @@
                       vx: Math.cos(angle) * shotSpeed,
                       vy: Math.sin(angle) * shotSpeed,
                       radius: settings.simpleMode ? 4 : 6,
-                      life: 4
+                      life: 4,
+                      damage: enemy.contactDamage || 1
                     });
                   }
                 }
@@ -3091,7 +3502,7 @@
             enemy.x += moveX * movementSpeed * direction * dt;
             enemy.y += moveY * movementSpeed * direction * dt;
             if (distance < enemy.radius + player.radius && player.invulnerable <= 0 && player.dashTime <= 0) {
-              player.health--;
+              player.health = Math.max(0, player.health - (enemy.contactDamage || 1));
               player.invulnerable = player.invulnerabilityDuration;
               if (settings.screenShake && !settings.reducedMotion && !settings.simpleMode) screenShake = 7;
               burst(player.x, player.y, "#ff8296", 13);
@@ -3107,13 +3518,14 @@
             }
           }
 
+          if (updateBossHazards(dt)) return;
           enemyBullets = enemyBullets.filter(bullet => {
             bullet.x += bullet.vx * dt;
             bullet.y += bullet.vy * dt;
             bullet.life -= dt;
             const hit = Math.hypot(bullet.x - player.x, bullet.y - player.y) < player.radius + bullet.radius;
             if (hit && player.invulnerable <= 0 && player.dashTime <= 0) {
-              player.health--;
+              player.health = Math.max(0, player.health - (bullet.damage || 1));
               player.invulnerable = player.invulnerabilityDuration;
               if (settings.screenShake && !settings.reducedMotion && !settings.simpleMode) screenShake = 7;
               burst(player.x, player.y, "#ff8296", 13);
@@ -3135,6 +3547,7 @@
             if (target && !bullet.hit) {
               bullet.hitEnemies.add(target);
               damageEnemy(target, bullet.damage, bullet.x, bullet.y);
+              if (enemies.includes(target)) applyElementalEffects(target, bullet);
               if (bullet.pierce > 0) bullet.pierce--;
               else bullet.hit = true;
             }
@@ -3162,6 +3575,10 @@
 
           if (state === "playing" && floorEnemiesSpawned >= floorSpawnGoal && enemies.length === 0) {
             startFloorRest();
+            if (secretCharacterUnlockPending) {
+              setMessage("The Dungeon Master is defeated! Secret character unlocked.", 4);
+              secretCharacterUnlockPending = false;
+            }
           }
           updateHud();
         }
@@ -3262,7 +3679,9 @@
           activeSynergies = [];
           bossesDefeated = 0;
           nextBossFloor = 5;
+          secretCharacterUnlockPending = false;
           ownedDomains = [];
+          domainBindingAcquired = false;
           domainPerkOfferIndex = 0;
           domainCooldown = 0;
           activeDomain = null;
@@ -3275,6 +3694,7 @@
           domainSummonName.hidden = true;
           bullets = [];
           enemyBullets = [];
+          bossHazards = [];
           enemies = [];
           orbs = [];
           particles = [];
@@ -3307,6 +3727,9 @@
           player.riftstormDurationBonus = 0;
           player.riftstormDamageFraction = .35;
           player.riftstormSlashInterval = .2;
+          player.fireElementStacks = 0;
+          player.iceElementStacks = 0;
+          player.poisonElementStacks = 0;
           player.autoFire = false;
           player.dashTime = 0;
           player.dashReady = 0;
